@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Tyre Collection | Abdul Basit Tyre Dealer</title>
+    <link rel="stylesheet" href="tyreStyle.css">
+</head>
+<body>
+
+    <!-- Canvas for Smooth Glowing Particle Stars Background -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Glassmorphic Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-bold">ABDUL BASIT</span>
+            <span class="logo-light">TYRES</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="Aboutme.html" class="nav-item">About Me</a></li>
+            <li><a href="tyre.html" class="nav-item active">Tyres</a></li>
+            <li><a href="gallery.html" class="nav-item">Gallery</a></li>
+            <li><a href="contact.html" class="nav-item">Contact Us</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Menu">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Screen Fullscreen Overlay Navigation Deck -->
+    <div class="mobile-nav-deck" id="mobile-deck">
+        <ul class="mobile-links">
+            <li><a href="index.html" class="mobile-item">Home</a></li>
+            <li><a href="Aboutme.html" class="mobile-item">About Me</a></li>
+            <li><a href="tyre.html" class="mobile-item active">Tyres</a></li>
+            <li><a href="gallery.html" class="mobile-item">Gallery</a></li>
+            <li><a href="contact.html" class="mobile-item">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <!-- Product Showcase Area -->
+    <main class="products-container">
+        <header class="page-header">
+            <span class="section-badge">GLOBAL INVENTORY</span>
+            <h1 class="page-title">Premium Brand New Tyres</h1>
+            <p class="page-subtitle">Direct import links tracking fresh stock from <strong>Japan, Thailand, and China</strong> directly into our flagship <strong>Dubai hub</strong>. Every tyre profile, passenger vehicle spec, and size variation is readily available.</p>
+        </header>
+
+        <!-- 4 Small Dynamic Tyre Grid Cards optimized perfectly for Mobile Users -->
+        <section class="tyre-grid">
+            
+            <!-- TYRE CARD 1: JAPAN SPEC -->
+            <div class="tyre-card">
+                <div class="tyre-img-box">
+                    <!-- Image Option: Save your image file as 'tyre-japan.jpg' inside your folder -->
+                    <img src="1 image tyre.jpg" alt="Japan High Performance Tyre" class="tyre-img" onerror="this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=400';">
+                    <span class="origin-badge">JAPAN SOURCED</span>
+                </div>
+                <div class="tyre-info">
+                    <h3>Ultra Performance Track</h3>
+                    <p class="tyre-desc">Engineered for absolute steering precision and elite luxury car control under extreme conditions.</p>
+                    <div class="tyre-meta">
+                        <span>Sizes: 195/65/15"</span>
+                        <span class="stock-status">Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TYRE CARD 2: THAILAND SPEC -->
+            <div class="tyre-card">
+                <div class="tyre-img-box">
+                    <!-- Image Option: Save your image file as 'tyre-thailand.jpg' inside your folder -->
+                    <img src="second image.jpg" alt="Thailand Durable Comfort Tyre" class="tyre-img" onerror="this.src='https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?q=80&w=400';">
+                    <span class="origin-badge">THAILAND SOURCED</span>
+                </div>
+                <div class="tyre-info">
+                    <h3>All-Season Premium Comfort</h3>
+                    <p class="tyre-desc">Advanced compound structure minimizing road friction noise while maximizing heavy city tread life.</p>
+                    <div class="tyre-meta">
+                        <span>Sizes: 215/55/16"</span>
+                        <span class="stock-status">Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TYRE CARD 3: DUBAI LOGISTICS GLOBAL SPEC -->
+            <div class="tyre-card">
+                <div class="tyre-img-box">
+                    <!-- Image Option: Save your image file as 'tyre-dubai.jpg' inside your folder -->
+                    <img src="third image.jpg" alt="Dubai Desert Heavy SUV Tyre" class="tyre-img" onerror="this.src='https://images.unsplash.com/photo-1611245451551-460d3cc961d1?q=80&w=400';">
+                    <span class="origin-badge">DUBAI STOCK</span>
+                </div>
+                <div class="tyre-info">
+                    <h3>Heavy SUV & 4x4 Terrain</h3>
+                    <p class="tyre-desc">Heavy-duty reinforced sidewalls engineered perfectly to resist high-temperature highway runs.</p>
+                    <div class="tyre-meta">
+                        <span>Sizes: 205/55/16</span>
+                        <span class="stock-status">In High Demand</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TYRE CARD 4: CHINA SPEC ECONOMY VALUE -->
+            <div class="tyre-card">
+                <div class="tyre-img-box">
+                    <!-- Image Option: Save your image file as 'tyre-china.jpg' inside your folder -->
+                    <img src="fourth image.jpg" alt="China Pro Eco Tyre" class="tyre-img" onerror="this.src='https://images.unsplash.com/photo-1578844251758-2f71da64c96f?q=80&w=400';">
+                    <span class="origin-badge">CHINA SOURCE</span>
+                </div>
+                <div class="tyre-info">
+                    <h3>Eco-Smart Efficient Radial</h3>
+                    <p class="tyre-desc">Smart mileage layout offering incredible budget-friendly value with top-tier wet braking safety marks.</p>
+                    <div class="tyre-meta">
+                        <span>Sizes: 165/65 R14</span>
+                        <span class="stock-status">Available</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="tyreScript.js"></script>
+</body>
+</html>

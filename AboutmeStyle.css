@@ -1,0 +1,300 @@
+/* Core Structural Design & Color Tokens */
+:root {
+    --bg-deep: #050508;
+    --glass-base: rgba(10, 11, 16, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --accent-cyan: #00f2fe;
+    --accent-blue: #4facfe;
+    --text-primary: #ffffff;
+    --text-muted: #8fa0af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Moving Starfield Background Layer */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, #0c1020 0%, #050508 100%);
+}
+
+/* Glassmorphic Navbar Infrastructure */
+.navbar {
+    position: fixed;
+    top: 24px;
+    left: 5%;
+    width: 90%;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--glass-base);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    z-index: 999;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar.scrolled {
+    top: 12px;
+    background: rgba(5, 5, 8, 0.75);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+}
+
+.logo { font-size: 1.25rem; letter-spacing: 2px; }
+.logo-bold { font-weight: 800; color: #fff; }
+.logo-light { font-weight: 300; color: var(--accent-cyan); margin-left: 2px; }
+
+.nav-links { display: flex; list-style: none; gap: 35px; }
+.nav-item {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+    transition: width 0.3s ease;
+}
+.nav-item:hover::after, .nav-item.active::after { width: 100%; }
+.nav-item:hover, .nav-item.active { color: #fff; }
+
+/* Main Grid Layout Container */
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 160px 5% 100px 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+}
+
+/* Profiles Layout Split Mechanics */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    opacity: 0; /* Handled smoothly by load-in animation sequence via CSS/JS */
+    transform: translateY(30px);
+    animation: fadeInUpProfile 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.owner-section { animation-delay: 0.1s; }
+.dev-section { animation-delay: 0.4s; }
+
+.reverse-layout {
+    flex-direction: row-reverse;
+}
+
+/* Image Premium Frames and Outer Shadow Glows */
+.profile-image-wrapper {
+    position: relative;
+    flex-shrink: 0;
+    width: 360px;
+    height: 440px;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 2;
+}
+
+.image-border-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: linear-gradient(135deg, var(--accent-blue), transparent, var(--accent-cyan));
+    border-radius: 32px;
+    z-index: 1;
+    opacity: 0.4;
+    filter: blur(12px);
+    transition: opacity 0.4s ease;
+}
+
+.profile-image-wrapper:hover .image-border-glow {
+    opacity: 0.7;
+}
+
+/* Premium Profile Text Content Rule Sets */
+.profile-text-content {
+    flex-grow: 1;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(79, 172, 254, 0.08);
+    border: 1px solid rgba(79, 172, 254, 0.25);
+    color: var(--accent-blue);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 30px;
+    margin-bottom: 18px;
+}
+
+.badge-cyan {
+    background: rgba(0, 242, 254, 0.08);
+    border-color: rgba(0, 242, 254, 0.25);
+    color: var(--accent-cyan);
+}
+
+.profile-name {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.profile-subtitle {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--accent-cyan);
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+}
+
+.divider-line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+    border-radius: 2px;
+    margin-bottom: 24px;
+}
+
+.profile-bio {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+.profile-bio strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Father's Stats UI Blocks */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    padding: 16px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat-box h5 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.stat-box p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Son's Tech Badges Group Styling */
+.dev-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Profile Fade-In Keyframes Animation */
+@keyframes fadeInUpProfile {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- SMARTPHONE & TOUCH DESIGN LAYOUT OVERRIDES --- */
+.hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 6px; }
+.hamburger .line { width: 26px; height: 2px; background-color: #fff; transition: all 0.3s; }
+
+.mobile-nav-deck {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #050508;
+    z-index: 998; display: flex; justify-content: center; align-items: center;
+    transform: translateY(-100%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-nav-deck.open { transform: translateY(0); }
+.mobile-links { list-style: none; text-align: center; }
+.mobile-links li { margin: 30px 0; }
+.mobile-item { font-size: 2rem; font-weight: 700; color: var(--text-muted); text-decoration: none; }
+.mobile-item.active { color: var(--accent-cyan); }
+
+@media (max-width: 992px) {
+    .about-container { gap: 80px; padding-top: 130px; }
+    .profile-section { flex-direction: column; text-align: center; gap: 40px; }
+    .reverse-layout { flex-direction: column; }
+    .divider-line { margin: 0 auto 24px auto; }
+    .profile-image-wrapper { width: 300px; height: 370px; }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hamburger.active .line:nth-child(1) { transform: translateY(8px) rotate(45deg); background-color: var(--accent-cyan); }
+    .hamburger.active .line:nth-child(2) { opacity: 0; }
+    .hamburger.active .line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); background-color: var(--accent-cyan); }
+    .navbar { padding: 14px 24px; }
+    .profile-name { font-size: 2.2rem; }
+}

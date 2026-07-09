@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Gallery | Abdul Basit Tyre Dealer</title>
+    <link rel="stylesheet" href="galleryStyle.css">
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-bold">ABDUL BASIT</span>
+            <span class="logo-light">TYRES</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="Aboutme.html" class="nav-item">About Me</a></li>
+            <li><a href="tyre.html" class="nav-item">Tyres</a></li>
+            <li><a href="gallery.html" class="nav-item active">Gallery</a></li>
+            <li><a href="contact.html" class="nav-item">Contact Us</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Menu">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+        </button>
+    </nav>
+
+    <div class="mobile-nav-deck" id="mobile-deck">
+        <ul class="mobile-links">
+            <li><a href="index.html" class="mobile-item">Home</a></li>
+            <li><a href="Aboutme.html" class="mobile-item">About Me</a></li>
+            <li><a href="tyre.html" class="mobile-item">Tyres</a></li>
+            <li><a href="gallery.html" class="mobile-item active">Gallery</a></li>
+            <li><a href="contact.html" class="mobile-item">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <main class="gallery-container">
+        <header class="page-header">
+            <span class="section-badge">MEDIA HUB</span>
+            <h1 class="page-title">Operations Showcase</h1>
+            <p class="page-subtitle">A visual look into our cross-continental logistics pipeline. From automated manufacturing hubs to heavy transport container ships, we guarantee pristine delivery standards.</p>
+        </header>
+
+        <section class="gallery-grid">
+            
+            <div class="gallery-card card-tall">
+                <div class="media-box">
+                    <img src="cargo.jpg" alt="Global Shipping Logistics Pipeline" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=600';">
+                    <div class="media-overlay">
+                        <span class="media-tag">Logistics Corridor</span>
+                        <h3>Japan to Dubai Pipeline</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="media-box">
+                    <img src="quality tyre supply.jpg" alt="Automated Japan Quality Line" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=600';">
+                    <div class="media-overlay">
+                        <span class="media-tag">Engineering</span>
+                        <h3>Quality Tyre Supply</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="media-box">
+                    <img src="high performance tyre.jpg" alt="Tyre Stress Inspection Testing" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=600';">
+                    <div class="media-overlay">
+                        <span ">Quality Check</span>
+                        <h3>High-Temperature Performance</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card card-wide">
+                <div class="media-box">
+                    <img src="fresh stock.jpg" alt="Dubai Premium Tyre Inventory Stack" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1551524559-8af4e6624178?q=80&w=800';">
+                    <div class="media-overlay">
+                        <span class="media-tag">Distribution</span>
+                        <h3>Fresh Tyre Inventory</h3>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="galleryScript.js"></script>
+</body>
+</html>

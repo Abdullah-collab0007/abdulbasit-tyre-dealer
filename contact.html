@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Pipeline | Abdul Basit Tyre Dealer</title>
+    <link rel="stylesheet" href="contactStyle.css">
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-bold">ABDUL BASIT</span>
+            <span class="logo-light">TYRES</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="Aboutme.html" class="nav-item">About Me</a></li>
+            <li><a href="tyre.html" class="nav-item">Tyres</a></li>
+            <li><a href="gallery.html" class="nav-item">Gallery</a></li>
+            <li><a href="contact.html" class="nav-item active">Contact Us</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Menu">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+        </button>
+    </nav>
+
+    <div class="mobile-nav-deck" id="mobile-deck">
+        <ul class="mobile-links">
+            <li><a href="index.html" class="mobile-item">Home</a></li>
+            <li><a href="Aboutme.html" class="mobile-item">About Me</a></li>
+            <li><a href="tyre.html" class="mobile-item">Tyres</a></li>
+            <li><a href="gallery.html" class="mobile-item">Gallery</a></li>
+            <li><a href="contact.html" class="mobile-item active">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <main class="contact-container">
+        
+        <section class="info-sidebar">
+            <span class="section-badge">SECURE DATA LINKS</span>
+            <h1 class="contact-title">Establish<br><span class="gradient-text">Connection.</span></h1>
+            <p class="contact-subtitle">Have trade inquiries or custom sizing requests? Drop your details into our secure encrypted network pipeline to reach us immediately.</p>
+            
+            <div class="info-deck">
+                <div class="info-pill-card">
+                    <h5>PRIMARY HUB DESK</h5>
+                    <p>akabdulk043@gmail.com</p>
+                </div>
+                <div class="info-pill-card">
+                    <h5>DUBAI CONTACT DIRECT</h5>
+                    <p>03138899104</p>
+                </div>
+                <div class="info-pill-card">
+                    <h5>JAPAN COMMERCE DIRECT</h5>
+                    <p>+8180-2153-9795</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-wrapper">
+            <div class="glass-form-card" id="form-card-box">
+                
+                <form id="contact-form-pipeline">
+                    <div class="input-row">
+                        <label for="user-email">Your Email Address</label>
+                        <input type="email" id="user-email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="input-row">
+                        <label for="user-msg">Secure Message Payload</label>
+                        <textarea id="user-msg" rows="5" placeholder="Write your business or trade specifications here..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-action-btn" id="submit-loader-text">Transmit Message ⚡</button>
+                </form>
+
+                <div class="success-screen-overlay" id="success-state-panel">
+                    <div class="success-icon-glow">✓</div>
+                    <h3>Transmission Complete</h3>
+                    <p>Thank you! Your payload has been safely authenticated and routed straight to Abdullah Basit's executive node.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="contactScript.js"></script>
+</body>
+</html>

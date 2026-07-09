@@ -1,0 +1,258 @@
+/* Custom Global Styling Properties */
+:root {
+    --bg-deep: #050508;
+    --glass-base: rgba(10, 11, 16, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --accent-cyan: #00f2fe;
+    --accent-blue: #4facfe;
+    --text-primary: #ffffff;
+    --text-muted: #8fa0af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Fluid Particle Starfield Plane */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, #0c1020 0%, #050508 100%);
+}
+
+/* Glassmorphic Navbar Infrastructure */
+.navbar {
+    position: fixed;
+    top: 24px;
+    left: 5%;
+    width: 90%;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--glass-base);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    z-index: 999;
+    transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+    top: 12px;
+    background: rgba(5, 5, 8, 0.75);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+}
+
+.logo { font-size: 1.25rem; letter-spacing: 2px; }
+.logo-bold { font-weight: 800; color: #fff; }
+.logo-light { font-weight: 300; color: var(--accent-cyan); margin-left: 2px; }
+
+.nav-links { display: flex; list-style: none; gap: 35px; }
+.nav-item {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+    transition: width 0.3s ease;
+}
+.nav-item:hover::after, .nav-item.active::after { width: 100%; }
+.nav-item:hover, .nav-item.active { color: #fff; }
+
+/* Structural Page Space Header Rules */
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 160px 5% 80px 5%;
+}
+
+.page-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(0, 242, 254, 0.06);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    color: var(--accent-cyan);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff 30%, var(--text-muted) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.page-subtitle { color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; }
+.page-subtitle strong { color: #fff; font-weight: 500; }
+
+/* PREMIUM ASYMMETRIC BENTO GRID CONFIGURATION */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 240px;
+    gap: 24px;
+}
+
+/* Custom bento-box scale weights for dynamic laptop layout */
+.card-tall {
+    grid-row: span 2;
+}
+
+.card-wide {
+    grid-column: span 2;
+}
+
+.gallery-card {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+
+.media-box {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Premium Visual Hover Mechanics */
+.gallery-card:hover {
+    transform: scale(0.98);
+    border-color: rgba(0, 242, 254, 0.3);
+}
+
+.gallery-card:hover .gallery-img {
+    transform: scale(1.06);
+}
+
+/* Smooth Fade-In Dark Overlay With Hover Slide Up */
+.media-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(5, 5, 8, 0.9) 0%, rgba(5, 5, 8, 0.2) 70%, transparent 100%);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0.85;
+    transition: opacity 0.4s ease;
+}
+
+.gallery-card:hover .media-overlay {
+    opacity: 1;
+}
+
+.media-tag {
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    transform: translateY(10px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.media-overlay h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    transform: translateY(10px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-card:hover .media-tag,
+.gallery-card:hover .media-overlay h3 {
+    transform: translateY(0);
+}
+
+/* --- MOBILE PHONE OPTIMIZATION GRID OVERRIDES --- */
+.hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 6px; }
+.hamburger .line { width: 26px; height: 2px; background-color: #fff; transition: all 0.3s; }
+
+.mobile-nav-deck {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #050508;
+    z-index: 998; display: flex; justify-content: center; align-items: center;
+    transform: translateY(-100%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-nav-deck.open { transform: translateY(0); }
+.mobile-links { list-style: none; text-align: center; }
+.mobile-links li { margin: 30px 0; }
+.mobile-item { font-size: 2rem; font-weight: 700; color: var(--text-muted); text-decoration: none; }
+.mobile-item.active { color: var(--accent-cyan); }
+
+@media (max-width: 900px) {
+    /* Transitions safely down to a streamlined 2-column layout grid */
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; gap: 16px; }
+    .card-wide { grid-column: span 2; }
+    .page-title { font-size: 2.5rem; }
+}
+
+@media (max-width: 600px) {
+    /* Drops the bento configuration completely for flawless native app presentation on single column displays */
+    .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 250px; gap: 20px; }
+    .card-tall, .card-wide { grid-row: auto; grid-column: auto; }
+    .gallery-container { padding-top: 130px; }
+    .page-title { font-size: 2.2rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hamburger.active .line:nth-child(1) { transform: translateY(8px) rotate(45deg); background-color: var(--accent-cyan); }
+    .hamburger.active .line:nth-child(2) { opacity: 0; }
+    .hamburger.active .line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); background-color: var(--accent-cyan); }
+    .navbar { padding: 14px 24px; }
+}
